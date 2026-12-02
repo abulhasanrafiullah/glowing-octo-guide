@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mufti Rafiullah | Quran & Islamic Studies</title>
+  <meta name="description" content="Personalized online Quran and Islamic studies for children and adults worldwide. Learn Tajweed, Fiqh, and Hadith with qualified Islamic scholar Mufti Rafiullah.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-dark: #0a192f;
+      --navy-light: #172a45;
+      --gold: #c5a059;
+      --gold-hover: #b38e46;
+      --ivory: #f8f6f0;
+      --text-dark: #222222;
+      --text-muted: #555555;
+      --white: #ffffff;
+      --border-color: #e2dfd5;
+      --error-red: #d9534f;
+      --font-heading: 'Cinzel', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-body); background-color: var(--ivory); color: var(--text-dark); line-height: 1.6; }
+    .container { width: 90%; max-width: 1200px; margin: 0 auto; }
+    h1, h2, h3 { font-family: var(--font-heading); color: var(--navy-dark); }
+    a { text-decoration: none; color: inherit; }
+
+    .btn {
+      display: inline-block; padding: 12px 24px; border-radius: 6px; font-weight: 600;
+      text-align: center; cursor: pointer; transition: all 0.3s ease; border: none;
+      font-family: var(--font-body); font-size: 0.95rem;
+    }
+    .btn-primary { background-color: var(--navy-dark); color: var(--white); }
+    .btn-gold { background-color: var(--gold); color: var(--navy-dark); font-weight: 700; }
+    .btn-gold:hover { background-color: var(--gold-hover); }
+    .btn-outline { border: 2px solid var(--navy-dark); color: var(--navy-dark); background: transparent; }
+    .btn-card { background-color: var(--navy-dark); color: var(--white); width: 100%; padding: 12px; }
+    .btn-card:hover { background-color: var(--gold); color: var(--navy-dark); }
+    .btn-block { width: 100%; font-size: 1.1rem; padding: 16px; }
+
+    .navbar { background-color: var(--navy-dark); color: var(--white); padding: 16px 0; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+    .nav-container { display: flex; justify-content: space-between; align-items: center; }
+    .brand-title { font-family: var(--font-heading); font-size: 1.25rem; color: var(--gold); font-weight: 700; }
+    .brand-sub { font-size: 0.75rem; color: #a8b2d1; letter-spacing: 1px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a:not(.btn) { color: var(--white); font-size: 0.95rem; font-weight: 500; }
+    .nav-links a:not(.btn):hover { color: var(--gold); }
+
+    .mobile-menu-btn { display: none; background: none; border: none; cursor: pointer; flex-direction: column; gap: 6px; padding: 4px; }
+    .mobile-menu-btn span { display: block; width: 28px; height: 3px; background-color: var(--gold); border-radius: 2px; }
+
+    .hero { padding: 60px 0; background: linear-gradient(135deg, #0a192f 0%, #172a45 100%); color: var(--white); }
+    .hero-content { display: grid; grid-template-columns: 1fr; gap: 30px; text-align: center; }
+    .badge { display: inline-block; background-color: rgba(197, 160, 89, 0.2); color: var(--gold); padding: 6px 14px; border-radius: 20px; font-size: 0.85rem; margin: 0 auto 15px auto; border: 1px solid var(--gold); font-weight: 600; }
+    .badge-gold { background-color: rgba(197, 160, 89, 0.25); border-color: var(--gold); }
+    .hero h1 { color: var(--white); font-size: 2.2rem; margin-bottom: 20px; line-height: 1.2; }
+    .hero p { color: #d1d5db; font-size: 1rem; margin-bottom: 15px; }
+    .lang-note { font-size: 0.9rem; color: var(--gold); margin-bottom: 25px; }
+    .hero-cta { display: flex; gap: 15px; justify-content: center; flex-wrap: wrap; }
+
+    .teacher-placeholder { background-color: var(--navy-dark); border: 2px solid var(--gold); border-radius: 12px; padding: 30px 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.3); margin-top: 20px; }
+    .avatar-circle { width: 80px; height: 80px; border-radius: 50%; background-color: var(--gold); color: var(--navy-dark); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: bold; margin: 0 auto 15px auto; font-family: var(--font-heading); }
+    .teacher-placeholder h3 { color: var(--white); margin-bottom: 5px; }
+    .teacher-placeholder p { font-size: 0.85rem; color: #a8b2d1; margin-bottom: 15px; }
+    .tag-group { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .tag-group span { background-color: rgba(255,255,255,0.1); font-size: 0.75rem; padding: 5px 10px; border-radius: 12px; color: var(--white); }
+
+    .section { padding: 60px 0; }
+    .bg-light { background-color: #f0ece1; }
+    .section-header { text-align: center; max-width: 700px; margin: 0 auto 40px auto; }
+    .section-header h2 { font-size: 1.8rem; margin-bottom: 10px; }
+    .section-subtitle { color: var(--text-muted); font-size: 1rem; }
+
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+    .about-box { background: var(--white); padding: 25px; border-radius: 8px; border-top: 4px solid var(--gold); box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+    .about-box h3 { margin-bottom: 12px; font-size: 1.2rem; }
+    .about-box p { color: var(--text-muted); line-height: 1.6; font-size: 0.95rem; }
+
+    .course-grid { display: grid; grid-template-columns: 1fr; gap: 25px; }
+    .course-card { background-color: var(--white); border-radius: 8px; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); display: flex; flex-direction: column; justify-content: space-between; border: 1px solid var(--border-color); }
+    .card-header { padding: 20px; background-color: var(--navy-dark); color: var(--white); }
+    .card-category { font-size: 0.75rem; text-transform: uppercase; color: var(--gold); letter-spacing: 1px; font-weight: 700; }
+    .card-header h3 { color: var(--white); font-size: 1.2rem; margin-top: 5px; }
+    .card-body { padding: 20px; flex-grow: 1; }
+    .card-body ul { list-style-type: disc; padding-left: 20px; }
+    .card-body li { margin-bottom: 8px; color: var(--text-muted); font-size: 0.9rem; }
+    .card-footer { padding: 15px 20px; background-color: #faf8f5; border-top: 1px solid var(--border-color); }
+
+    .circle-banner { background-color: var(--navy-dark); color: var(--white); text-align: center; border-top: 3px solid var(--gold); border-bottom: 3px solid var(--gold); padding: 50px 20px; }
+    .circle-content h2 { color: var(--white); font-size: 1.8rem; margin: 15px 0; }
+    .circle-content p { color: #d1d5db; font-size: 1rem; margin-bottom: 15px; }
+    .schedule-note { font-size: 0.85rem; color: var(--gold); margin-bottom: 20px; }
+
+    .form-wrapper { background: var(--white); padding: 25px 20px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); border: 1px solid var(--border-color); }
+    .form-grid { display: grid; grid-template-columns: 1fr; gap: 15px; }
+    .form-group { display: flex; flex-direction: column; }
+    .form-group label { font-weight: 600; margin-bottom: 6px; font-size: 0.9rem; color: var(--navy-dark); }
+    .required { color: var(--error-red); }
+    .form-group input, .form-group select, .form-group textarea { padding: 12px; border: 1px solid var(--border-color); border-radius: 5px; font-family: var(--font-body); font-size: 0.95rem; background-color: var(--white); color: var(--text-dark); }
+    
+    .error-msg { color: var(--error-red); font-size: 0.78rem; margin-top: 4px; display: none; }
+    .form-group.error input, .form-group.error select { border-color: var(--error-red); }
+    .form-group.error .error-msg { display: block; }
+
+    .form-notice { background-color: #fdf8ec; border-left: 4px solid var(--gold); padding: 12px; border-radius: 4px; font-size: 0.85rem; margin: 20px 0; color: #665223; }
+
+    .floating-whatsapp { position: fixed; bottom: 20px; right: 20px; width: 55px; height: 55px; background-color: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3); z-index: 2000; }
+    .whatsapp-icon { width: 32px; height: 32px; fill: #ffffff; }
+
+    .footer { background-color: var(--navy-dark); color: var(--white); padding: 40px 0; text-align: center; }
+    .footer-content { display: flex; flex-direction: column; gap: 20px; align-items: center; }
+    .footer-brand h3 { color: var(--gold); margin-bottom: 5px; }
+    .footer-brand p { color: #a8b2d1; font-size: 0.85rem; }
+    .email-link a { color: var(--gold); }
+    .privacy-note { font-size: 0.75rem; color: #8892b0; }
+
+    @media (min-width: 768px) {
+      .hero-content { grid-template-columns: 1.2fr 0.8fr; text-align: left; }
+      .badge { margin: 0 0 15px 0; }
+      .hero-cta { justify-content: flex-start; }
+      .about-grid { grid-template-columns: 1fr 1fr; }
+      .course-grid { grid-template-columns: repeat(3, 1fr); }
+      .form-grid { grid-template-columns: 1fr 1fr; }
+      .form-group.full-width { grid-column: span 2; }
+      .form-wrapper { padding: 40px; }
+      .footer-content { flex-direction: row; justify-content: space-between; text-align: left; }
+      .mobile-menu-btn { display: none !important; }
+      .nav-links { display: flex !important; position: static; background: transparent; box-shadow: none; padding: 0; }
+    }
+
+    @media (max-width: 767px) {
+      .mobile-menu-btn { display: flex; }
+      .nav-links { position: absolute; top: 100%; left: 0; width: 100%; background-color: var(--navy-dark); flex-direction: column; align-items: center; padding: 20px 0; gap: 15px; box-shadow: 0 10px 20px rgba(0,0,0,0.2); display: none; }
+      .nav-links.active { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating WhatsApp Button -->
+  <a href="https://wa.me/923130941853?text=Assalamu%20Alaikum%20Mufti%20Rafiullah,%20I%20would%20like%20to%20inquire%20about%20your%20online%20classes." class="floating-whatsapp" target="_blank" rel="noopener noreferrer" aria-label="Contact on WhatsApp">
+    <svg viewBox="0 0 32 32" class="whatsapp-icon"><path d="M16 2a13.9 13.9 0 0 0-12 20.9L2 29l6.3-1.9A13.9 13.9 0 1 0 16 2zm0 25.4a11.5 11.5 0 0 1-5.8-1.6l-.4-.2-3.7 1.1 1.2-3.6-.3-.5a11.5 11.5 0 1 1 9 4.8zm6.3-8.6c-.3-.2-2-.9-2.3-1s-.6-.2-.8.2-.9 1-1.1 1.2-.4.3-.7.1a9.2 9.2 0 0 1-2.7-1.7 10.1 10.1 0 0 1-1.9-2.3c-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.5c-.1-.2-.8-2-.1.1-2.7-.3-.7-.5-.7-.7 0a3.9 3.9 0 0 0-1 .7 4.7 4.7 0 0 0-1.5 3.5 8.2 8.2 0 0 0 1.7 4.3 18.7 18.7 0 0 0 7.2 6.3c3.2 1.4 3.9 1.1 4.6 1s2.3-.9 2.6-1.8a3.2 3.2 0 0 0 .2-1.8c-.1-.2-.3-.3-.6-.5z"/></svg>
+  </a>
+
+  <!-- Header Navigation -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand-logo">
+        <span class="brand-title">Mufti Rafiullah</span>
+        <span class="brand-sub">Islamic Scholar & Educator</span>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="#about">About</a>
+        <a href="#courses">Courses</a>
+        <a href="#friday-circle">Friday Circle</a>
+        <a href="#demo" class="btn btn-primary nav-cta">Book Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-text">
+        <span class="badge">International Online Education</span>
+        <h1>Learn the Quran. Understand Islam. Grow in Knowledge.</h1>
+        <p>Personalized online Quran and Islamic studies for children and adults worldwide, with supportive guidance and structured lessons tailored to your learning goals.</p>
+        <p class="lang-note"><strong>Languages:</strong> English, Arabic, Urdu (Pashto on request).</p>
+        <div class="hero-cta">
+          <a href="#demo" class="btn btn-gold">Book a Free Demo</a>
+          <a href="#courses" class="btn btn-outline">Explore Courses</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="teacher-placeholder">
+          <div class="avatar-circle">MR</div>
+          <h3>Mufti Rafiullah</h3>
+          <p>Online Quran & Islamic Studies Scholar</p>
+          <div class="tag-group">
+            <span>Quran Memorization</span>
+            <span>Tajweed Foundations</span>
+            <span>Fiqh & Hadith</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>About Mufti Rafiullah</h2>
+        <p class="section-subtitle">Combining traditional Islamic scholarship with clear, student-focused teaching methodology.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-box">
+          <h3>Scholarship & Background</h3>
+          <p>My background includes complete Quran memorization, advanced Islamic scholarship, specialization in Islamic Jurisprudence (Fiqh), Hadith studies, and academic education at the Master's level. Focused on clarity and sincerity.</p>
+        </div>
+        <div class="about-box">
+          <h3>Teaching Philosophy</h3>
+          <p>Learning the Quran and Islamic sciences should be encouraging and adaptable. Whether teaching Arabic letters to a child or guiding an adult through daily Fiqh, lessons are tailored to each student's pace.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Courses Section -->
+  <section id="courses" class="section bg-light">
+    <div class="container">
+      <div class="section-header">
+        <h2>Educational Programs</h2>
+        <p class="section-subtitle">Structured courses for students across the US, UK, Canada, Australia, and worldwide.</p>
+      </div>
+
+      <div class="course-grid">
+        <div class="course-card">
+          <div class="card-header">
+            <span class="card-category">Children (Ages 5+)</span>
+            <h3>Quran Classes for Kids</h3>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>Noorani Qaida & Arabic Alphabet foundation</li>
+              <li>Correct pronunciation & fundamental Tajweed</li>
+              <li>Quran Recitation from beginner to fluent</li>
+              <li>Daily Duas & short Surah memorization</li>
+              <li>Regular progress updates for parents</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-card" onclick="selectCourseAndScroll('Quran Classes for Kids')">Select Course & Demo</button>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="card-header">
+            <span class="card-category">Adults</span>
+            <h3>Quran Reading & Understanding</h3>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>Refining Quranic Recitation & Tajweed</li>
+              <li>Word-by-word Translation & Explanation (Tafseer)</li>
+              <li>Introduction to Quranic Arabic vocabulary</li>
+              <li>Guided study of selected Surahs</li>
+              <li>Flexible schedules for professionals</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-card" onclick="selectCourseAndScroll('Quran Understanding for Adults')">Select Course & Demo</button>
+          </div>
+        </div>
+
+        <div class="course-card">
+          <div class="card-header">
+            <span class="card-category">Adults & Advanced</span>
+            <h3>Islamic Studies, Fiqh & Hadith</h3>
+          </div>
+          <div class="card-body">
+            <ul>
+              <li>Essential Islamic Beliefs (Aqeedah)</li>
+              <li>Everyday Fiqh (Purification, Salah, Fasting)</li>
+              <li>Study of authentic Hadith collections</li>
+              <li>Islamic Character and Ethics</li>
+              <li>Goal-oriented individual learning</li>
+            </ul>
+          </div>
+          <div class="card-footer">
+            <button type="button" class="btn btn-card" onclick="selectCourseAndScroll('Islamic Studies for Adults')">Select Course & Demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Free Friday Circle -->
+  <section id="friday-circle" class="circle-banner">
+    <div class="container circle-content">
+      <span class="badge badge-gold">Community Learning</span>
+      <h2>Free Friday Islamic Learning Circle</h2>
+      <p>Join our weekly 1-hour online session covering essential Islamic topics, Quranic explanations, Hadith, and live Q&A. Open to all adults and families.</p>
+      <p class="schedule-note"><em>Note: Session timing and link confirmed upon WhatsApp inquiry.</em></p>
+      <button type="button" class="btn btn-gold" onclick="selectCourseAndScroll('Free Friday Circle Registration')">Register Interest via WhatsApp</button>
+    </div>
+  </section>
+
+  <!-- Demo Booking Form -->
+  <section id="demo" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Book a Free Demo Lesson</h2>
+        <p class="section-subtitle">Fill out the details below to instantly generate your request on WhatsApp.</p>
+      </div>
+
+      <div class="form-wrapper">
+        <form id="demoForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="fullName">Full Name <span class="required">*</span></label>
+              <input type="text" id="fullName" required placeholder="e.g. Abdullah Khan">
+              <span class="error-msg" id="error-fullName">Please enter your name.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="studentAge">Student Age / Category <span class="required">*</span></label>
+              <input type="text" id="studentAge" required placeholder="e.g. 8 years old / Adult">
+              <span class="error-msg" id="error-studentAge">Please enter age/category.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="country">Country of Residence <span class="required">*</span></label>
+              <input type="text" id="country" required placeholder="e.g. United States, UK">
+              <span class="error-msg" id="error-country">Please enter your country.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="course">Course of Interest <span class="required">*</span></label>
+              <select id="course" required>
+                <option value="">-- Select Course --</option>
+                <option value="Quran Classes for Kids">Quran Classes for Kids</option>
+                <option value="Quran Understanding for Adults">Quran Understanding for Adults</option>
+                <option value="Islamic Studies for Adults">Islamic Studies for Adults</option>
+                <option value="Free Friday Circle Registration">Free Friday Islamic Learning Circle</option>
+              </select>
+              <span class="error-msg" id="error-course">Please select a course.</span>
+            </div>
+
+            <div class="form-group">
+              <label for="language">Preferred Language <span class="required">*</span></label>
+              <select id="language" required>
+                <option value="English">English</option>
+                <option value="Urdu">Urdu</option>
+                <option value="Arabic">Arabic</option>
+                <option value="Pashto">Pashto</option>
+              </select>
+            </div>
+
+            <div
